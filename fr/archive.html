@@ -12,7 +12,7 @@
 
 <div class="sticky-nav-container">
 
-  <header class="header">
+    <header class="header">
         <ul>
             <!-- 左側品牌名稱 -->
             <li>
@@ -50,29 +50,96 @@
 				<span>EPSAA</span>
 			</a>
 		</li>
+
+                <!-- 手機版右側漢堡選單按鈕（EN / FR 下方） -->
+    <div class="mobile-filter-toggle-row">
+        <button type="button" class="mobile-filter-toggle-btn" aria-expanded="false" aria-controls="archiveSidebarMenu">
+            <span>FILTER</span>
+            <span class="hamburger-icon" aria-hidden="true">☰</span>
+        </button>
+    </div>
+</div>
 		</ul>
+
 	</nav>
 
-<div class="archive-layout">
-    <!-- 左側：分類與年份對應區 -->
-    <div class="archive-left-section">
-        <div class="categories-column">
-            <a href="#" class="category-item">GRAPHIC DESIGN</a>
-            <a href="#" class="category-item">MULTIMEDIA</a>
-            <a href="#" class="category-item">WEBDESIGN</a>
-        </div>
-	</div>
 
-	<div class="archive-right-section">
-        <div class="years-column">
-            <a href="#" class="year-item">2026</a>
-            <a href="#" class="year-item">2025</a>
-            <a href="#" class="year-item">2024</a>
-            <a href="#" class="year-item">2023</a>
-        </div>
+<!-- 主內容區塊：左側篩選器 + 右側 3 欄專案網格 -->
+<div class="archive-content-wrapper">
+
+<aside class="archive-sidebar" id="archiveSidebarMenu">
+    <!-- 分類群組：放在第 1 到 2 欄 -->
+    <div class="filter-group category-group" data-group="category">
+        <span class="filter-group-title">CATEGORY</span>
+        <div class="filter-options-grid">
+        <button class="filter-btn" data-value="graphic">GRAPHIC DESIGN</button>
+        <button class="filter-btn" data-value="multimedia">MULTIMEDIA</button>
+        <button class="filter-btn" data-value="webdesign">WEBDESIGN</button>
+                <button class="filter-btn active" data-value="all">ALL</button>
+
+    </div>
+    </div>
+
+    <!-- 年份群組：放在第 2 到 3 欄 -->
+    <div class="filter-group year-group" data-group="year">
+        <span class="filter-group-title">YEAR</span>
+        <div class="filter-options-grid">
+        <button class="filter-btn" data-value="2026">2026</button>
+        <button class="filter-btn" data-value="2025">2025</button>
+        <button class="filter-btn" data-value="2024">2024</button>
+        <button class="filter-btn" data-value="2023">2023</button>
+                <button class="filter-btn active" data-value="all">ALL</button>
+
+    </div>
+    </div>
+</aside>
+
+    <!-- 右側：3 欄專案網格圖片區 -->
+    <div class="archive-grid-container">
+
+        <!-- 專案 1：Last Room (範例：Multimedia / 2026) -->
+        <a href="project_page/last-room.html" class="archive-item-link" data-category="multimedia" data-year="2026">
+          <div class="project-grid-container">
+            <img src="../image/last room.jpg" alt="LAST ROOM" class="grid-image">
+            <div class="project-overlay">
+              <span class="archive-title">LAST ROOM</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 專案 2：Un Homme Qui Marche (範例：Graphic / 2025) -->
+        <a href="project_page/un-homme-qui-marche.html" class="archive-item-link" data-category="graphic" data-year="2025">
+          <div class="project-grid-container">
+            <img src="../image/un homme qui marche.jpg" alt="UN HOMME QUI MARCHE" class="grid-image">
+            <div class="project-overlay">
+              <span class="archive-title">UN HOMME QUI MARCHE</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 專案 3：L'effondrement (範例：Webdesign / 2024) -->
+        <a href="project_page/l'effondrement-comme-objet-esthetique.html" class="archive-item-link" data-category="webdesign" data-year="2024">
+          <div class="project-grid-container">
+            <img src="../image/le monde de demain.jpg" alt="L'EFFONDREMENT" class="grid-image">
+            <div class="project-overlay">
+              <span class="archive-title">L'EFFONDREMENT COMME OBJET ESTHÉTIQUE</span>
+            </div>
+          </div>
+        </a>
+
+        <!-- 你可以在此處繼續新增更多專案，只要填入對應的 data-category 與 data-year 即可！ -->
+
     </div>
 
 </div>
+
+
+
+
+
+
+
+
 
 </div>
 
@@ -87,6 +154,8 @@
   <div class="footer-left">
     <a href="https://instagram.com/minggraphic" target="_blank" rel="noopener">INSTAGRAM</a>
     <a href="https://linkedin.com/in/mingyuan-hsu/" target="_blank" rel="noopener">LINKEDIN</a>
+        <a href="mailto:mingyuanhsu0130@gmail.com" target="_blank" rel="noopener">EMAIL</a>
+
   </div>
 
 <!-- right part of footer -->
@@ -98,7 +167,7 @@
   </div>
 </footer>
 
-
+<script src="../script.js"></script>
 
 </body>
 

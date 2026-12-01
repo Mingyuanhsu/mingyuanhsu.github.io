@@ -4,24 +4,20 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
 	<title>MING-YUAN HSU</title>
-		<link rel="stylesheet" href="reset.css">
+	<link rel="stylesheet" href="reset.css">
 	<link rel="stylesheet" type="text/css" href="styles.css">
 </head>
 
 <body>
 
 <div class="sticky-nav-container">
-
     <header class="header">
         <ul>
-            <!-- 左側品牌名稱 -->
             <li>
                 <a href="index.html">
                     <span>MING-YUAN HSU</span>
                 </a>
             </li>
-            
-            <!-- 右側語言切換按鈕 (同列) -->
             <li class="lang-switch">
                 <a href="archive.html" class="active">EN</a>
                 <span>/</span>
@@ -31,76 +27,183 @@
     </header>
 
     <nav class="main_nav">
-
-
-	<ul>
-				<li> <a href="about.html">
-				<span>ABOUT</span>
-			</a>
-		</li>
-				<li> <a href="project.html">
-				<span>PROJECT</span>
-			</a>
-		</li>
-				<li> <a href="archive.html">
-				<span>ARCHIVE</span>
-			</a>
-		</li>
-				<li> <a href="epsaa.html">
-				<span>EPSAA</span>
-			</a>
-		</li>
-		</ul>
-	</nav>
-
-<div class="archive-layout">
-    <!-- 左側：分類與年份對應區 -->
-    <div class="archive-left-section">
-        <div class="categories-column">
-            <a href="#" class="category-item">GRAPHIC DESIGN</a>
-            <a href="#" class="category-item">MULTIMEDIA</a>
-            <a href="#" class="category-item">WEBDESIGN</a>
+        <ul>
+            <li><a href="about.html"><span>ABOUT</span></a></li>
+            <li><a href="project.html"><span>PROJECT</span></a></li>
+                    <li class="current_page">
+<span>ARCHIVE</span></li>
+            <li><a href="epsaa.html"><span>EPSAA</span></a></li>
+ <!-- 手機版右側漢堡選單按鈕（與 main_nav 同行最右側） -->
+            <li class="mobile-filter-toggle-row">
+                <button type="button" class="mobile-filter-toggle-btn" aria-expanded="false" aria-controls="archiveSidebarMenu">
+                    <span>FILTER</span>
+                    <span class="hamburger-icon" aria-hidden="true">☰</span>
+                </button>
+            </li>
+        </ul>
+    </nav>
+    <!-- 滑動時隨 sticky-nav-container 固定在頂部的兩橫列篩選器 -->
+    <aside class="archive-sidebar" id="archiveSidebarMenu" aria-label="Archive filters">
+        <!-- 第一橫列：CATEGORY -->
+        <div class="filter-group category-group" data-group="category">
+            <span class="filter-group-title">CATEGORY</span>
+            <div class="filter-options-grid">
+                <button type="button" class="filter-btn" data-value="graphic">GRAPHIC DESIGN</button>
+                <button type="button" class="filter-btn" data-value="multimedia">MULTIMEDIA</button>
+                <button type="button" class="filter-btn" data-value="webdesign">WEBDESIGN</button>
+                <button type="button" class="filter-btn active" data-value="all">ALL</button>
+            </div>
         </div>
-	</div>
 
-	<div class="archive-right-section">
-        <div class="years-column">
-            <a href="#" class="year-item">2026</a>
-            <a href="#" class="year-item">2025</a>
-            <a href="#" class="year-item">2024</a>
-            <a href="#" class="year-item">2023</a>
+        <!-- 第二橫列：YEAR -->
+        <div class="filter-group year-group" data-group="year">
+            <span class="filter-group-title">YEAR</span>
+            <div class="filter-options-grid">
+                <button type="button" class="filter-btn" data-value="2026">2026</button>
+                <button type="button" class="filter-btn" data-value="2025">2025</button>
+                <button type="button" class="filter-btn" data-value="2024">2024</button>
+                <button type="button" class="filter-btn" data-value="2023">2023</button>
+                <button type="button" class="filter-btn active" data-value="all">ALL</button>
+            </div>
         </div>
+    </aside>
+</div>
+
+<!-- 主內容區塊 -->
+<div class="archive-content-wrapper">
+
+    <!-- 右側：專案網格區（不分直排，直接放所有專案） -->
+    <div class="archive-grid-container">
+
+
+          <a href="project_page/yearbook2024.html" class="archive-item-link" data-category="graphic" data-year="2026">
+    <div class="project-grid-container">
+        <div class="archive-media-box">
+            <img src="image/yearbook2024/yearbook2024.jpg" alt="Yearbook2024" class="grid-image">
+        </div>
+        <span class="archive-title">Yearbook2024</span>
+    </div>
+       </a>
+
+        <a href="project_page/les-dernieres-archives.html" class="archive-item-link" data-category="graphic" data-year="2026">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/les-dernieres-archives/les-dernieres-archives1.jpg" alt="LES DERNIERES ARCHIVES" class="grid-image">
+                </div>
+                    <span class="archive-title">LES DERNIERES ARCHIVES</span>
+            </div>
+        </a>
+
+        <a href="project_page/encyclopedie-erronee.html" class="archive-item-link" data-category="graphic" data-year="2026">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/encyclopedie/Encyclopédie erronée.jpg" alt="Encyclopédie erronée" class="grid-image">
+                </div>
+                    <span class="archive-title">Encyclopédie erronée</span>
+            </div>
+        </a>
+
+        <a href="project_page/un-homme-qui-marche.html" class="archive-item-link" data-category="multimedia" data-year="2026">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/un-homme-qui-marche/un homme qui marche.jpg" alt="UN HOMME QUI MARCHE" class="grid-image">
+                </div>
+                    <span class="archive-title">UN HOMME QUI MARCHE</span>
+            </div>
+        </a>
+
+        <a href="project_page/last-room.html" class="archive-item-link" data-category="multimedia" data-year="2026">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/last-room/last room.jpg" alt="LAST ROOM" class="grid-image">
+                </div>
+                    <span class="archive-title">LAST ROOM</span>
+            </div>
+        </a>
+
+        <a href="project_page/l'effondrement-comme-objet-esthetique.html" class="archive-item-link" data-category="graphic" data-year="2026">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/le monde de demain.jpg" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">L'EFFONDREMENT COMME OBJET ESTHÉTIQUE</span>
+            </div>
+        </a>
+
+                <a href="project_page/le-futur-de-la-cuisine.html" class="archive-item-link" data-category="graphic" data-year="2024">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/le-futur-de-la-cuisine/le-futur-de-la-cuisine00.jpg" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">LE FUTUR DE LA CUISINE</span>
+            </div>
+        </a>
+
+                <a href="project_page/application.html" class="archive-item-link" data-category="multimedia" data-year="2026">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/after-survival-application/application.png" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">AFTER SURVIVAL APPLICATION</span>
+            </div>
+        </a>
+
+                <a href="project_page/je-mange-donc-je-suis.html" class="archive-item-link" data-category="graphic" data-year="2023">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/je-mange-donc-je-suis/je-mange-donc-je-suis.jpg" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">JE MANGE DONC JE SUIS</span>
+            </div>
+        </a>
+
+                <a href="project_page/iggy-pop-font.html" class="archive-item-link" data-category="graphic" data-year="2023">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/iggy-pop-font/iggy-pop-font-poster1.jpg" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">IGGY POP FONT</span>
+            </div>
+        </a>
+
+                <a href="project_page/annlee.html" class="archive-item-link" data-category="webdesign" data-year="2024">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/annlee/annlee.jpg" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">ANNLEE</span>
+            </div>
+        </a>
+
+
+                <a href="project_page/futurist-cookbook.html" class="archive-item-link" data-category="graphic" data-year="2023">
+            <div class="project-grid-container">
+                        <div class="archive-media-box">
+                <img src="image/futurist-cookbook/futurist-cookbook1-2.jpg" alt="L'EFFONDREMENT" class="grid-image">
+                </div>
+                    <span class="archive-title">FUTURIST COOKBOOK</span>
+            </div>
+        </a>
+
     </div>
 
 </div>
 
-</div>
-
-
-  <!-- footer section -->
-
-
 <footer class="footer-grid">
+    <div class="footer-left">
+        <a href="https://instagram.com/minggraphic" target="_blank" rel="noopener">INSTAGRAM</a>
+        <a href="https://linkedin.com/in/mingyuan-hsu/" target="_blank" rel="noopener">LINKEDIN</a>
+        <a href="mailto:mingyuanhsu0130@gmail.com" target="_blank" rel="noopener">EMAIL</a>
+    </div>
 
-<!-- left part of footer section -->
-
-  <div class="footer-left">
-    <a href="https://instagram.com/minggraphic" target="_blank" rel="noopener">INSTAGRAM</a>
-    <a href="https://linkedin.com/in/mingyuan-hsu/" target="_blank" rel="noopener">LINKEDIN</a>
-  </div>
-
-<!-- right part of footer -->
-
-<div class="footer-right">
-    <a href="#top">BACK TO TOP</a>
-    <a href="/archive">VIEW PROJECT ARCHIVE</a>
-    <a href="/resources">INSPIRATIONS & RESSOURCES</a>
-  </div>
+    <div class="footer-right">
+        <a href="#top">BACK TO TOP</a>
+        <a href="/archive">VIEW PROJECT ARCHIVE</a>
+        <a href="/resources">INSPIRATIONS & RESSOURCES</a>
+    </div>
 </footer>
 
-
+<script src="script.js"></script>
 
 </body>
-
-
 </html>
