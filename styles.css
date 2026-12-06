@@ -826,6 +826,26 @@ border-bottom: 0px solid rgba(0, 0, 0, 0.05);
   grid-template-columns: repeat(4, 1fr); 
 }
 
+.photo-6X6-grid-container{
+  grid-column: 2 / 12;        
+  width: 100%;
+  margin-top: 20px;   
+  display: grid;
+  column-gap: 20px;
+  row-gap: 20px;
+  grid-template-columns: repeat(6, 1fr); 
+}
+
+.video-6X6-grid-container{
+  grid-column: 2 / 12;        
+  width: 100%;
+  margin-top: 20px;   
+  display: grid;
+  column-gap: 20px;
+  row-gap: 20px;
+  grid-template-columns: repeat(6, 1fr); 
+}
+
 /* 確保圖片在格子內正常縮放、不變形 */
 .photo-2X2-grid-container img {
   width: 100%;
@@ -837,6 +857,23 @@ border-bottom: 0px solid rgba(0, 0, 0, 0.05);
 
 /* 確保圖片在格子內正常縮放、不變形 */
 .photo-4X4-grid-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 4px rgba(52, 52, 52, 0.1);
+
+}
+
+/* 確保圖片在格子內正常縮放、不變形 */
+.photo-6X6-grid-container img {
+  width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: 0 4px 4px rgba(52, 52, 52, 0.1);
+
+}
+
+.video-6X6-grid-container img {
   width: 100%;
   height: auto;
   display: block;
@@ -1703,6 +1740,25 @@ border-bottom: 0px solid rgba(18, 18, 18, 0.05);
   grid-template-columns: repeat(1, 1fr); 
 }
 
+.photo-6X6-grid-container {
+  grid-column: 1 / -1;        
+  width: 100%;
+  margin-top: 20px;   
+  display: grid;
+  column-gap: 20px;
+  row-gap: 20px;
+  grid-template-columns: repeat(1, 1fr); 
+}
+
+.video-6X6-grid-container {
+  grid-column: 1 / -1;        
+  width: 100%;
+  margin-top: 20px;   
+  display: grid;
+  column-gap: 20px;
+  row-gap: 20px;
+  grid-template-columns: repeat(1, 1fr); 
+}
 /* ==========================================
    🖼️ 圖片專屬容器 (les-dernieres-archives)
    ========================================== */
