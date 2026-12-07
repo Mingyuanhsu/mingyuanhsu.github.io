@@ -640,7 +640,7 @@ border-bottom: 0px solid rgba(0, 0, 0, 0.05);
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 20px;
-  margin: 0 0px 15px;   /* 左右 20px，跟 header 一致；下方 15px 維持原本 */
+  margin: 0 0px 30px;   /* 左右 20px，跟 header 一致；下方 15px 維持原本 */
   /* width: 100% 要刪掉，否則加上 margin 會超出螢幕 40px */
   position: relative;
   text-decoration: none;
@@ -650,7 +650,7 @@ border-bottom: 0px solid rgba(0, 0, 0, 0.05);
 
 /* 讓圖片橫跨 12 欄滿版 */
 .project-grid-container .grid-image {
-  grid-column: 1 / -1;
+  grid-column: 3 / 11;
 }
 
 .project-overlay {
@@ -665,7 +665,7 @@ border-bottom: 0px solid rgba(0, 0, 0, 0.05);
 
 .project-title {
   font-family: "Inter_28pt-Bold", sans-serif;
-  font-size: clamp(24px, 4.5vw, 50px);  
+  font-size: clamp(24px, 4.5vw, 30px);  
   color: #FFFFFF;
   letter-spacing: 1px;
   text-transform: uppercase;
