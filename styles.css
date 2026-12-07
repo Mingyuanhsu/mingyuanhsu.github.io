@@ -679,7 +679,8 @@ position: absolute;
   transition: opacity 0.35s ease;
 }
 
-.project-media-link:hover .grid-image {
+/* 有影片的專案 hover 時才淡出圖片，讓影片露出 */
+.project-media-link:has(.grid-video):hover .grid-image {
   opacity: 0;
 }
 
@@ -697,7 +698,7 @@ position: absolute;
   transition: opacity 0.35s ease;
 }
 
-.project-media-link:hover .grid-video {
+.project-media-link:has(.grid-video):hover .grid-video {
   opacity: 1;
 }
 
@@ -725,7 +726,7 @@ grid-column: 8 / 13;
 .project-title {
   margin: 0;
   font-family: "Inter_18pt-Medium", sans-serif;
-  font-size: 16px;
+  font-size: 18px;
   text-transform: uppercase;
   color: #181818;
 }
@@ -741,13 +742,12 @@ grid-column: 8 / 13;
 grid-column: 1 / span 2;
   grid-row: 2;
   align-self: start;
-  margin: 18px 0 0;
+  margin: 15px 0 0;
   max-width: 340px;
   font-family: "Inter_18pt-Regular", sans-serif;
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.45;
   letter-spacing: 0.2px;
-  text-transform: uppercase;
   color: #181818;
 }
 

@@ -9,10 +9,9 @@
 </head>
 
 <body>
+    <div class="sticky-nav-container">
 
-<div class="sticky-nav-container">
-
-  <header class="header">
+    <header class="header">
         <ul>
             <!-- 左側品牌名稱 -->
             <li>
@@ -23,10 +22,13 @@
             
             <!-- 右側語言切換按鈕 (同列) -->
             <li class="lang-switch">
-                <a href="../epsaa.html">EN</a>
+                            <a href="../epsaa.html">EN</a>
                 <span>/</span>
                 <a href="epsaa.html" class="active">FR</a>
             </li>
+
+
+
         </ul>
     </header>
 
@@ -55,27 +57,38 @@
 
 </div>
 
-<a href="project_page/project-3d.html" class="project-card-link">
-  <div class="project-grid-container">
-    <img src="../image/sofa.png" alt="project-image" class="grid-image">
-    
-    <!-- 滑鼠移上去時顯示的置中文字區塊 -->
-    <div class="project-overlay">
-      <span class="project-title">Project 3D</span>
-    </div>
-  </div>
+<!-- 專案 1：project 3d -->
+<div class="project-grid-container">
+  <!-- 1. 左側：只有圖片本身可點擊前往專案頁 -->
+  <a href="project_page/project-3d.html" class="project-media-link">
+    <img src="../image/sofa.png" alt="PROJECT 3D" class="grid-image">
+
 </a>
 
-<a href="project-detail.html" class="project-card-link">
-  <div class="project-grid-container">
-    <img src="../image/un homme qui marche.jpg" alt="project-image" class="grid-image">
-    
-    <!-- 滑鼠移上去時顯示的置中文字區塊 -->
-    <div class="project-overlay">
-      <span class="project-title">Appilcation</span>
+  <!-- 2. 右側：標題、年份、簡介與垂直標籤 -->
+  <div class="project-meta-column">
+    <div class="project-meta-header">
+      <h2 class="project-title">PROJECT 3D</h2>
+      <span class="project-year">2026</span>
     </div>
+
+    <p class="project-description">
+I tried to experiement the limit of boundary between reality and virtuality. I tried to create complicated form in 3D software and printing it out.
+</p>
+
+  <div class="project-tags-rail">
+    <span class="project-vertical-tag">VIDEO</span>
+      </div>
+  <div class="project-tags-rail2">
+    <span class="project-vertical-tag">INSTALLATION</span>
   </div>
-</a>
+  </div>
+
+</div>
+
+
+  <!-- footer section -->
+
 
 <footer class="footer-grid">
 
@@ -92,12 +105,13 @@
 
 <div class="footer-right">
     <a href="#top">BACK TO TOP</a>
-    <a href="/archive">VIEW PROJECT ARCHIVE</a>
+    <a href="archive.html">VIEW PROJECT ARCHIVE</a>
     <a href="/resources">INSPIRATIONS & RESSOURCES</a>
   </div>
 </footer>
 
 
+<script src="script.js"></script>
 
 </body>
 
