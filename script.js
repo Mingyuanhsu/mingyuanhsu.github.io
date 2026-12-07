@@ -98,3 +98,25 @@ document.addEventListener("DOMContentLoaded", () => {
     container.appendChild(fragment);
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  const archiveImages = document.querySelectorAll(".archive-media-box .grid-image");
+
+  const applyOrientationClass = (img) => {
+    if (!img.naturalWidth || !img.naturalHeight) return;
+    img.classList.remove("is-landscape", "is-portrait");
+    if (img.naturalWidth >= img.naturalHeight) {
+      img.classList.add("is-landscape");
+    } else {
+      img.classList.add("is-portrait");
+    }
+  };
+
+  archiveImages.forEach((img) => {
+    if (img.complete) {
+      applyOrientationClass(img);
+    } else {
+      img.addEventListener("load", () => applyOrientationClass(img), { once: true });
+    }
+  });
+});

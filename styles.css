@@ -637,49 +637,97 @@ border-bottom: 0px solid rgba(0, 0, 0, 0.05);
 }  
 
 .project-grid-container {
-  display: grid;
+display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: 20px;
-  margin: 0 0px 30px;   /* 左右 20px，跟 header 一致；下方 15px 維持原本 */
-  /* width: 100% 要刪掉，否則加上 margin 會超出螢幕 40px */
-  position: relative;
+  margin: 0 20px 48px;
+align-items: stretch;
+}
+
+/* 左側圖片連結：佔前 7 欄，且只貼齊圖片本身 */
+.project-media-link {
+  grid-column: 1 / 8;
+  justify-self: start;
+  width: fit-content;
+  max-width: 100%;
+  display: inline-block;
   text-decoration: none;
-  color: inherit;
-  cursor: pointer;
 }
 
-/* 讓圖片橫跨 12 欄滿版 */
-.project-grid-container .grid-image {
-  grid-column: 3 / 11;
+.project-media-link .grid-image {
+  display: block;
+  width: 100%;
+  height: auto;
 }
 
-.project-overlay {
-  grid-column: 1 / span 12;
-  position: absolute;
-  inset: 0;
+/* 右側資訊區：佔第 8 到 12 欄 */
+.project-meta-column {
+  grid-column: 8 / 13;
   display: grid;
-  place-items: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: 20px;
+  height: 100%;
+}
+
+/* 標題與年份佔滿右側 5 欄 */
+.project-meta-header {
+  grid-column: 1 / -1;
+  grid-row: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
 }
 
 .project-title {
-  font-family: "Inter_28pt-Bold", sans-serif;
-  font-size: clamp(24px, 4.5vw, 30px);  
-  color: #FFFFFF;
-  letter-spacing: 1px;
+  margin: 0;
+  font-family: "Inter_18pt-Medium", sans-serif;
+  font-size: 16px;
   text-transform: uppercase;
-  text-decoration: underline;
-  text-underline-offset: 10px;
-  text-align: center;
-  display: block;
-  line-height: 1.5;
-
+  color: #181818;
 }
 
-/* 4. Hover  */
-.project-grid-container:hover .project-overlay {
-  opacity: 1;
+.project-year {
+  font-family: "Inter_18pt-Regular", sans-serif;
+  font-size: 12px;
+  color: #181818;
+  flex-shrink: 0;
+}
+
+.project-description {
+  grid-column: span 2;
+  margin: 18px 0 0;
+  max-width: 340px;
+  font-family: "Inter_18pt-Regular", sans-serif;
+  font-size: 11px;
+  line-height: 1.45;
+  letter-spacing: 0.2px;
+  text-transform: uppercase;
+  color: #181818;
+}
+
+/* 右側垂直標籤軌道：統一靠最右緣，與年份同一直線 */
+.project-tags-rail {
+grid-column: 1 / -1;
+  grid-row: 3;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 0px; /* 控制第一個標籤距離簡介上方的距離 */
+}
+
+.project-vertical-tag {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  font-family: "Inter_18pt-Regular", sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: #181818;
+  white-space: nowrap;
 }
 
 /* project list container */
@@ -1281,6 +1329,8 @@ both way works i can also says under 1000px it changes to version mobile*/
 /* 封裝每張專案卡片的超連結 */
 .archive-item-link {
   display: flex;
+  justify-content: center;
+  align-items: center;
   width: 100%;
   margin-bottom: 0px;
   break-inside: avoid;
@@ -1294,16 +1344,16 @@ both way works i can also says under 1000px it changes to version mobile*/
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center; /* 讓子元素水平置中 */
+  align-items: center;
   width: 100%;
-  margin: 0;
-  gap: 8px;
+  margin: 0 auto;
+  gap: 0px;
 }
 
 /* 限制單一橫排/卡片圖片區的最大高度，並讓圖片水平與垂直置中 */
 .archive-media-box {
   width: 100%;
-  height: 250px; /* 可依你的版面高度需求調整此數值 */
+  height: 250px; /* 固定高度作為上下填滿的基準，可依需要調整 */
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1312,17 +1362,31 @@ both way works i can also says under 1000px it changes to version mobile*/
 
 /* 圖片隨原比例縮放、不裁剪，且在容器內置中 */
 .archive-media-box .grid-image {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto;
-  height: auto;
-  object-fit: contain;
+  padding-left: 0;
+  margin: 0 auto;
   display: block;
 }
 
+/* 橫向圖片（寬 >= 高）：左右沒距離填滿 */
+.archive-media-box .grid-image.is-landscape {
+  width: 100%;
+  height: auto;
+  max-height: 100%;
+  object-fit: cover;
+}
+
+/* 直向圖片（高 > 寬）：左右不填滿，依比例達到最大高度、上下填滿 */
+.archive-media-box .grid-image.is-portrait {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+
 /* 專案文字顯示在圖片下方並對齊最底部 */
 .archive-title {
-margin-top: auto;
+  margin-top: auto;
   width: 100%;
   min-height: calc(13px * 1.35 * 2.5); /* 兩行文字的高度基準 */
   display: flex;
@@ -1330,7 +1394,7 @@ margin-top: auto;
   justify-content: center; /* 文字水平置中 */
   font-family: "Inter_18pt-Regular", sans-serif;
   font-size: 12px;
-  line-height: 1.35;
+  line-height: 1;
   letter-spacing: 0.3px;
   text-transform: uppercase;
   color: #181818;
