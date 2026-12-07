@@ -136,3 +136,80 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+//限制我的專案描述文字的長度，當偵測到單行單字數小於 6 個時，加寬為 3 欄
+function updateDescriptionWidth() {
+  const isDesktop = window.innerWidth > 1000;
+  const descriptions = document.querySelectorAll('.project-description');
+
+  descriptions.forEach((el) => {
+    // 1. 先移除 3fr，讓元素回到預設 2fr 狀態量測
+    el.classList.remove('is-short-line');
+    if (!isDesktop) return;
+
+    const textNode = el.firstChild;
+    if (!textNode || textNode.nodeType !== Node.TEXT_NODE) return;
+
+    const rawText = textNode.textContent;
+    const trimmedText = rawText.trim();
+    if (!trimmedText) return;
+
+    const words = trimmedText.split(/\s+/);
+    // 簡介很短的段落（例如總字數 <= 12）不需要為了防過高而擴展成 3fr
+    if (words.length <= 12) return;
+
+    const colRect = el.getBoundingClientRect();
+    const isNarrowColumn = colRect.width > 0 && colRect.width < 220;
+
+    // 2. 計算 2fr 狀態下的實際行數
+    const range = document.createRange();
+    let searchFrom = 0;
+    let currentLineTop = null;
+    let lineCount = 0;
+
+    for (let i = 0; i < words.length; i++) {
+      const word = words[i];
+      const startIdx = rawText.indexOf(word, searchFrom);
+      if (startIdx === -1) continue;
+
+      const endIdx = startIdx + word.length;
+      searchFrom = endIdx;
+
+      range.setStart(textNode, startIdx);
+      range.setEnd(textNode, endIdx);
+
+      const rect = range.getBoundingClientRect();
+      if (!rect || rect.height === 0) continue;
+
+      if (currentLineTop === null || Math.abs(rect.top - currentLineTop) > 2) {
+        currentLineTop = rect.top;
+        lineCount += 1;
+      }
+    }
+
+    // 3. 只有當 2fr 寬度變窄且段落被拉得太高（超過 8 行）時，才切到 3fr
+    if (isNarrowColumn && lineCount > 8) {
+      el.classList.add('is-short-line');
+    }
+  });
+}
+
+let resizeRafId = null;
+function scheduleDescriptionWidthUpdate() {
+  if (resizeRafId !== null) {
+    cancelAnimationFrame(resizeRafId);
+  }
+  resizeRafId = requestAnimationFrame(() => {
+    resizeRafId = null;
+    updateDescriptionWidth();
+  });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', updateDescriptionWidth);
+} else {
+  updateDescriptionWidth();
+}
+
+window.addEventListener('load', updateDescriptionWidth);
+window.addEventListener('resize', scheduleDescriptionWidthUpdate);
