@@ -120,3 +120,19 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll(".project-media-link").forEach((link) => {
+    const video = link.querySelector(".grid-video");
+    if (!video) return; // 沒有影片的專案直接跳過
+
+    link.addEventListener("mouseenter", () => {
+      video.play().catch(() => {});
+    });
+
+    link.addEventListener("mouseleave", () => {
+      video.pause();
+      video.currentTime = 0; // 若想保留暫停當下的畫面，可刪除此行
+    });
+  });
+});

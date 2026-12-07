@@ -646,18 +646,41 @@ align-items: stretch;
 
 /* 左側圖片連結：佔前 7 欄，且只貼齊圖片本身 */
 .project-media-link {
+  position: relative;
   grid-column: 1 / 8;
   justify-self: start;
-  width: fit-content;
+  align-self: start;
+  min-width: 0;
+  width: 100%;
   max-width: 100%;
-  display: inline-block;
+  display: block;
   text-decoration: none;
 }
 
 .project-media-link .grid-image {
-  display: block;
+display: block;
   width: 100%;
   height: auto;
+  object-fit: contain;
+  transition: opacity 0.35s ease;
+}
+
+/* 有影片時才存在，預設隱藏並鋪滿圖片範圍 */
+.project-media-link .grid-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+/* Hover 圖片連結時，影片淡入顯示 */
+.project-media-link:hover .grid-video {
+  opacity: 1;
 }
 
 /* 右側資訊區：佔第 8 到 12 欄 */
@@ -716,7 +739,7 @@ grid-column: 1 / -1;
   flex-direction: column;
   align-items: flex-end;
   justify-content: space-between;
-  padding-top: 0px; /* 控制第一個標籤距離簡介上方的距離 */
+  padding-top: 80px; /* 控制第一個標籤距離簡介上方的距離 */
 }
 
 .project-vertical-tag {
@@ -1647,16 +1670,6 @@ border-bottom: 0px solid rgba(18, 18, 18, 0.05);
 /* 讓圖片橫跨 12 欄滿版 */
 .project-grid-container .grid-image {
   grid-column: 1 / -1;
-}
-
-.project-overlay {
-  grid-column: 1 / span 5;
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  transition: opacity 0.3s ease;
 }
 
 .project-title {
