@@ -647,7 +647,7 @@ align-items: stretch;
 /* 左側圖片連結：佔前 7 欄，且只貼齊圖片本身 */
 .project-media-link {
   position: relative;
-  grid-column: 1 / 8;
+  grid-column: 1 / 10;
   justify-self: start;
   align-self: start;
   min-width: 0;
@@ -704,9 +704,9 @@ position: absolute;
 
 /* 右側資訊區：佔第 8 到 12 欄 */
 .project-meta-column {
-grid-column: 8 / 13;
+grid-column: 10 / 13;
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   grid-template-rows: auto minmax(0, 1fr);
   column-gap: 20px;
   height: 100%;
