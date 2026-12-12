@@ -760,13 +760,13 @@ grid-column: 1 / span 2;
 
 /* 右側垂直標籤軌道：統一靠最右緣，與年份同一直線 */
 .project-tags-rail {
-  grid-column: 3 / -1;
-  grid-row: 2;
-  align-self: stretch;
+  grid-column: 1 / 2;
+  grid-row: 3;
+  align-self: start;
   min-height: 0;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
   justify-content: center;
   margin-top: 0px;
   padding-top: 0;
@@ -800,7 +800,7 @@ grid-column: 3 / -1;
 }
 
  .project-vertical-tag {
-  writing-mode: vertical-rl;
+  writing-mode: horizontal-tb;
   text-orientation: mixed;
   line-height: 1.2;
   text-orientation: mixed;
