@@ -1686,6 +1686,14 @@ border-bottom: 0px solid rgba(18, 18, 18, 0.05);
   padding-bottom: 40px;
 }
 
+.cv-date,
+.cv-date a {
+  color: #181818;
+  text-decoration: none;
+  pointer-events: none;
+}
+
+
 .cv-content {
   grid-column: 2 / span 4;
   padding-left: 2px;
